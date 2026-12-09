@@ -1,0 +1,20 @@
+# The project's own tests, trimmed to one Linux job for the demo.
+# (Upstream runs 33 Python/OS combinations plus lint and docs.)
+name: CI
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Install
+        run: python -m pip install -e ".[tests]"
+        env:
+          SETUPTOOLS_SCM_PRETEND_VERSION: "4.0.0"   # the copy has no release tags
+      - name: Test
+        run: python -m pytest -q
